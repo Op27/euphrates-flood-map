@@ -1,0 +1,39 @@
+{% import "parts.html.j2" as p with context %}
+{% set s = c.scenes %}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{{ c.title }}</title><style>
+{{ css("tokens.css") }}
+@page { size: 1080px 1350px; margin: 0; }
+:root { --u: 28px; --pad: 52px; }
+.page { width: 1080px; height: 1350px; overflow: hidden; break-after: page; position: relative; } .page:last-child { break-after: auto; }
+.band { height: 84px; padding: 0 var(--pad); } .band h1 { font-size: 34px; } .band .meta { font-size: 26px; }
+.head { padding: 26px var(--pad) 22px; } .head h2 { font-size: 54px; line-height: 1.1; color: var(--blue); text-wrap: balance; } .head p { font-size: 27px; color: var(--ink-2); margin-top: 10px; }
+.head.date { display: flex; justify-content: space-between; flex-wrap: wrap; } .head.date b { font-size: 68px; line-height: 1.05; } .head.date b + b { color: var(--blue); } .head.date p { width: 100%; }
+.src { position: absolute; left: var(--pad); right: var(--pad); bottom: 18px; font-size: 17px; line-height: 1.3; color: var(--grey); }
+.mapbox .key { font-size: 24px; left: auto; right: 84px; top: 16px; }
+.loc { position: absolute; left: 0; bottom: 0; border: 3px solid var(--blue); border-left: 0; border-bottom: 0; }
+.chart2 { padding: 16px var(--pad) 0; } .r { display: grid; grid-template-columns: 170px 1fr 120px; align-items: center; height: 37px; font-size: 26px; padding: 0 10px; margin: 0 -10px; } .r.now { background: var(--blue-pale); font-weight: 700; } .r.later { color: var(--rule); } .r .t { display: flex; height: 25px; } .r .t i { display: block; height: 100%; } .r .n { text-align: right; white-space: nowrap; }
+.cover { background: var(--blue); color: #fff; padding: 60px var(--pad) 46px; } .cover h1 { font-size: 84px; line-height: 1.04; text-wrap: balance; } .cover p { font-size: 34px; margin-top: 22px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; padding: 0 var(--pad); } .two h3 { font-size: 34px; margin-bottom: 8px; }
+table.cmp { margin: 26px var(--pad) 0; width: calc(100% - 2 * var(--pad)); border-collapse: collapse; font-size: 30px; } .cmp td { border-top: 2px solid var(--line); padding: 14px 0; width: 38%; } .cmp td:first-child { width: 24%; color: var(--ink-2); } .cmp b { font-size: 58px; line-height: 1; color: var(--blue); } .cmp tr + tr b { font-size: 34px; color: var(--ink-2); }
+.off { visibility: hidden; }
+.share { padding: 22px var(--pad) 0; --u: 34px; } .share .val { font-size: 46px; color: var(--ink); }
+.m-near { fill: var(--blue); } .m-far { fill: #8A8A8A; } .dotkey { position: absolute; right: 84px; top: 24px; background: #ffffffe6; padding: 12px 18px; font-size: 25px; color: var(--ink-2); } .dotkey i { display: inline-block; width: 18px; height: 18px; margin-right: 10px; } .dotkey div + div { margin-top: 4px; }
+.rows { padding: 6px var(--pad) 0; } .rows > div { border-top: 2px solid var(--rule); padding: 52px 0 56px; } .rows b { display: block; font-size: 112px; line-height: 1.05; color: var(--blue); } .rows span { display: block; font-size: 42px; line-height: 1.25; } .rows small { display: block; font-size: 24px; color: var(--ink-2); margin-top: 8px; }
+.shot { display: block; width: 976px; margin: 10px var(--pad) 0; border: 2px solid var(--rule); }
+</style></head><body>
+{% macro km(d) %}{% if d.total < 1 %}under 1{% else %}{{ d.total|r0 }}{% endif %}{% endmacro %}
+{% macro open(x, title=True) %}<div class="page">{{ p.band(c.country, c.title, [c.meta]) }}{% if title %}<div class="head"><h2>{{ x.title }}</h2>{% if x.sub is defined %}<p>{{ x.sub }}</p>{% endif %}</div>{% endif %}{% endmacro %}
+{% macro close(x) %}<p class="src">{{ x.src }}</p></div>{% endmacro %}
+
+<div class="page"><div class="cover"><h1>{{ s.cover.title }}</h1><p>{{ s.cover.sub }}</p></div>{{ maps.cover }}{{ close(s.cover) }}
+{% for z in maps.zoom %}{{ open(s.zoom) }}<div class="mapbox">{{ z }}{{ p.key() }}</div>{{ close(s.zoom) }}{% endfor %}
+{% for d in dates %}{% set idx = loop.index0 %}{{ open(s.dates, False) }}<div class="head date"><b>{{ d.label }}</b><b>{{ km(d) }} km²</b><p>{{ s.dates.sub }}</p></div>
+<div class="mapbox">{{ maps.dates[idx] }}{{ p.key() }}<div class="loc">{{ maps.locator }}</div></div>
+<div class="chart2">{% for x in dates %}<div class="r {{ 'now' if loop.index0 == idx else ('later' if loop.index0 > idx else '') }}"><span>{{ x.label }}</span><span class="t">{% if loop.index0 <= idx %}<i class="dez" style="width:{{ '%.1f'|format(x.dez / top * 100) }}%"></i><i class="raqqa" style="width:{{ '%.1f'|format(x.raqqa / top * 100) }}%"></i>{% endif %}</span><span class="n">{% if loop.index0 <= idx %}{{ km(x) }}{% endif %}</span></div>{% endfor %}</div>{{ close(s.dates) }}{% endfor %}
+{% for hide in ["off", ""] %}{{ open(s.water) }}<div class="two"><div><h3>{{ s.water.before }}</h3>{{ maps.before }}</div><div class="{{ hide }}"><h3>{{ s.water.after }}</h3>{{ maps.after }}</div></div>
+<table class="cmp"><tr><td>{{ s.water.ours }}</td><td><b>{{ n.open_dez_before }} km²</b></td><td class="{{ hide }}"><b>{{ n.open_dez_peak }} km²</b></td></tr><tr class="{{ hide }}"><td>{{ s.water.wfp }}</td><td><b>{{ n.wfp_before }} km²</b></td><td><b>{{ n.wfp_peak }} km²</b></td></tr></table>{{ close(s.water) }}{% endfor %}
+{{ open(s.near) }}<div class="mapbox">{{ maps.people }}<div class="dotkey"><div><i style="background:var(--blue)"></i>{{ s.near["in"] }}</div><div><i style="background:#8A8A8A"></i>{{ s.near.out }}</div></div></div>
+<div class="share"><div class="bars"><span class="lab">{{ s.near.people }}</span>{{ p.bar("dez", 1, 1, 100 / n.raw.near.dez[0], n.near_dez ~ "%", 78) }}<span class="lab">{{ s.near.land }}</span>{{ p.bar("quoted", 1, 1, 100 / n.raw.near.dez[2], n.near_dez_land ~ "%", 78) }}</div></div>{{ close(s.near) }}
+{% for shown in [1, 2, 3] %}{{ open(s.impact) }}<div class="rows">{% for x in s.impact.rows %}<div{% if loop.index > shown %} class="off"{% endif %}><b>{{ x.value }}</b><span>{{ x.label }}</span><small>{{ x.src }}</small></div>{% endfor %}</div>{{ close(s.impact) }}{% endfor %}
+{{ open(s.end) }}<img class="shot" src="{{ shot }}" alt="">{{ close(s.end) }}
+</body></html>

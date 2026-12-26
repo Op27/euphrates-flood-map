@@ -1,0 +1,161 @@
+{% import "parts.html.j2" as p with context %}
+{% macro src(key) %}{% if key %}<a href="{{ n.raw.quoted[key].source_url }}" target="_blank" rel="noopener noreferrer">{{ caller() }}</a>{% else %}{{ caller() }}{% endif %}{% endmacro %}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="{{ csp }}"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{{ c.country }} {{ c.title }}</title><style>
+{{ css("tokens.css") }}
+:root { --u: 14px; --pad: 20px; }
+body { background: #ECEEF0; }
+.app { max-width: 1240px; margin: 0 auto; background: #fff; min-height: 100vh; }
+.wrap { padding: 14px var(--pad) 18px; }
+a { color: var(--blue); }
+button, th { font: inherit; } button { cursor: pointer; border: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; } .tabs button { padding: 9px 16px; background: var(--line); color: var(--blue-dark); font-weight: 700; font-size: 14px; } .tabs button[aria-selected=true] { background: var(--blue); color: #fff; }
+.ctl { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 14px; }
+.seg { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--blue); } .seg button { background: #fff; color: var(--blue-dark); padding: 6px 11px; font-size: 13.5px; border-right: 1px solid var(--blue); } .seg button:last-child { border-right: 0; } .seg button[aria-pressed=true] { background: var(--blue); color: #fff; }
+.lbl { font-size: 13px; color: var(--ink-2); margin-right: 8px; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 1px; }
+.kf { margin-bottom: 16px; padding: 12px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); } .kf > div { flex: 1 1 auto; } .kf > div:first-child { flex: 0 0 22%; }
+.grid2 { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 22px; } .grid2.even { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .grid2.wide { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+section[hidden] { display: none; }
+.layer { opacity: 0; visibility: hidden; transition: opacity .6s, visibility 0s .6s; } .layer.on { opacity: 1; visibility: visible; transition: opacity .6s; }
+.daterow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; }
+.play { display: inline-flex; align-items: center; gap: 6px; background: none; color: var(--blue-dark); font-size: 13.5px; padding: 6px 8px; } .play:hover { text-decoration: underline; } .play svg { width: 11px; height: 12px; fill: currentColor; } .play .p1, .play.on .p0 { display: none; } .play.on .p1 { display: inline; }
+.fix { transform: scale(var(--z, 1)); } .zoomed .near { display: inline; } .zoomed .m-flood, .zoomed .m-water { stroke-width: .3; }
+.mapbox .key { top: auto; bottom: 34px; }
+.sb { position: absolute; left: 12px; bottom: 9px; font-size: 11.5px; color: var(--ink-2); } .sb i { display: block; height: 5px; border: 1.4px solid var(--ink); border-top: 0; }
+.north { position: absolute; right: 10px; top: 8px; font-size: 11.5px; text-align: center; color: var(--ink-2); line-height: 1; } .north svg { width: 11px; height: 15px; display: block; margin-bottom: 2px; }
+.m .links { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 2px; }
+.m-hit { fill: #fff; fill-opacity: 0; stroke: none; cursor: pointer; } .m-hit:hover, .m-hit.on { stroke: var(--ink); stroke-width: 1.6; }
+.off-dez .m-flood.dez, .off-raqqa .m-flood.raqqa { opacity: .12; }
+.dbars { display: grid; gap: 4px; } .dbars button { display: grid; grid-template-columns: 84px 1fr 52px; align-items: center; gap: 8px; background: none; text-align: left; font-size: 14px; padding: 3px 4px; color: var(--ink); } .dbars button[aria-pressed=true] { background: var(--blue-pale); font-weight: 700; } .dbars .t { display: flex; height: 18px; } .dbars .t i { display: block; height: 100%; } .dbars .v { text-align: right; }
+.info { background: var(--panel); border-left: 5px solid var(--blue); padding: 9px 14px; margin: 12px 0; font-size: 14px; min-height: 92px; } .info b { font-size: 15px; } .info table { margin-top: 3px; border-spacing: 0; } .info td { padding: 1px 14px 1px 0; }
+.note { font-size: 12px; color: var(--ink-2); margin-top: 8px; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; } .t th { background: var(--blue); color: #fff; padding: 7px 8px; text-align: left; } .t th.b { padding: 0; text-align: right; } .t th button { background: none; color: #fff; font-weight: 700; padding: 7px 8px; width: 100%; text-align: inherit; } .t td { padding: 5px 8px; border-bottom: 1px solid var(--line); } .t tbody tr:hover, .t tr.on { background: var(--blue-pale); } .t td i { display: inline-block; width: 10px; height: 10px; margin-right: 7px; }
+#tab th:first-child { text-align: left; } #tab td { text-align: right; white-space: nowrap; } #tab td:first-child { text-align: left; }
+.q td:nth-child(1) { font-weight: 700; } .q td:nth-child(2) { font-weight: 700; color: var(--blue-dark); white-space: nowrap; }
+.q .again { font-size: 0; }
+.scroll { overflow-x: auto; }
+.m { display: grid; grid-template-columns: 150px 1fr; gap: 8px 16px; max-width: 900px; margin: 6px 0 10px; } .m b { color: var(--ink); }
+/* reference material: last on the page, small and closed until wanted */
+.refs { border-top: 1px solid var(--rule); margin-top: 26px; padding: 10px 0 12px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); } .refs h2 { font-size: 12.5px; margin-bottom: 2px; } .refs summary { cursor: pointer; padding: 5px 0; color: var(--blue-dark); } .refs details[open] { padding-bottom: 12px; } .refs .note { margin: 0 0 6px; } .refs table.t { font-size: 12.5px; max-width: 900px; } .refs .small { max-width: 460px; } .refs .cause { max-width: 900px; }
+.cause p { padding: 6px 0; border-bottom: 1px solid var(--line); } .cause b { display: block; }
+.metric { margin-bottom: 14px; }
+section { margin-bottom: 14px; }
+@media (prefers-reduced-motion: reduce) { .layer, .layer.on { transition: none; } }
+@media (max-width: 860px) { .band .meta { display: none; } .mapbox .key { position: static; flex-direction: row; padding: 8px 0 0; } .t-town, .t-note, .t-dam, .t-gov { font-size: 19px; } .t-adm { font-size: 15px; } .ctl { margin-bottom: 10px; } .grid2, .grid2.even, .grid2.wide { grid-template-columns: minmax(0, 1fr); } .band h1 { font-size: 22px; } .kf { flex-wrap: wrap; gap: 12px 0; } .kf > div, .kf > div:first-child { flex: 1 1 45%; padding: 0 10px 0 0; border: 0; } .kf b { font-size: 24px; } .m { grid-template-columns: minmax(0, 1fr); gap: 2px; } .m > span { margin-bottom: 12px; } .frame { position: relative; }
+  .q thead { display: none; } .q tr { display: grid; grid-template-columns: 1fr auto; padding: 6px 0; border-bottom: 1px solid var(--line); } .q td { border: 0; padding: 1px 0; } .q td:nth-child(3), .q td:nth-child(4) { grid-column: 1 / 2; } .q td:nth-child(5) { grid-column: 2; grid-row: 2; text-align: right; } .q .again { font-size: inherit; } .q td:nth-child(2) { text-align: right; }
+  #tab td, #tab th button { padding: 5px 4px; font-size: 12.5px; } #tab td:first-child { white-space: normal; } .t td i { margin-right: 5px; }
+  .map:not(.zoomed) .town-Tabqa { display: none; } .map:not(.zoomed) .t-dam { transform: translate(0, 40px); } }
+</style></head><body><div class="app" id="app">
+{{ p.band(c.country, c.title, c.meta) }}
+<div class="wrap">
+  <div class="ctl"><div class="tabs" role="tablist">{% for t in c.tabs %}<button role="tab" id="t{{ loop.index0 }}" aria-controls="s{{ loop.index0 }}" aria-selected="{{ 'true' if loop.first else 'false' }}">{{ t }}</button>{% endfor %}</div>
+    <div><span class="lbl" id="bl">Governorate</span><span class="seg" role="group" aria-labelledby="bl" id="gov"><button data-gov="total" aria-pressed="true">Both</button><button data-gov="raqqa" aria-pressed="false">Raqqa</button><button data-gov="dez" aria-pressed="false">Deir ez-Zor</button></span></div></div>
+  <div class="kf" id="kf" aria-live="polite"></div>
+
+  <section id="s0" role="tabpanel" aria-labelledby="t0"><div class="grid2">
+    <div>{{ p.sec(c.map.title, c.map.sub) }}<div class="daterow"><div class="seg" id="dates" role="group" aria-label="Date">{% for d in dates %}<button data-product="{{ d.id }}" aria-pressed="false">{{ d.label }}</button>{% endfor %}</div><button class="play" id="play"><svg viewBox="0 0 11 12" aria-hidden="true"><path class="p0" d="M0 0L11 6L0 12Z"/><path class="p1" d="M0 0H4V12H0ZM7 0H11V12H7Z"/></svg><span></span></button></div>
+      <div class="daterow"><span class="lbl" id="zl" style="margin:0">Zoom to</span><div class="seg" id="zoom" role="group" aria-labelledby="zl">{% for z in zooms %}<button data-zoom="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ z.label }}</button>{% endfor %}</div></div>
+      <div class="mapbox" id="map0"><div style="position:relative">{{ map }}<div class="sb" id="sb"><span></span><i></i></div><div class="north"><svg viewBox="0 0 9 13" aria-hidden="true"><path d="M4.500 0L9 13L4.500 10L0 13Z"/></svg>N</div></div>{{ p.key() }}</div></div>
+    <div>{{ p.sec(c.map.bars, c.map.bars_sub) }}<div class="dbars" id="dbars"></div><div class="info" id="info0"></div><p class="note" style="margin:-4px 0 14px">{{ c.map.note }}</p>{{ p.sec(c.near.title, c.near.sub) }}{% for g, name in [("dez", "Deir ez-Zor"), ("raqqa", "Raqqa")] %}<div class="metric"><h3>{{ name }}</h3><div class="bars"><span class="lab">Residents</span>{{ p.bar(g, n.raw.near[g][0], n.raw.near[g][1], 100, n["near_" ~ g] ~ "%", 72) }}<span class="lab">Land</span>{{ p.bar("quoted", n.raw.near[g][2], n.raw.near[g][2], 100, n["near_" ~ g ~ "_land"] ~ "%", 72) }}</div></div>{% endfor %}</div>
+  </div></section>
+
+  <section id="s1" role="tabpanel" aria-labelledby="t1" hidden><div class="grid2 wide">
+    <div>{{ p.sec(c.areas.title, c.areas.sub) }}<div class="scroll"><table class="t" id="tab"><thead><tr><th class="b"><button data-k="name">Sub-district</button></th><th class="b"><button data-k="km2">Flooded km²</button></th><th class="b"><button data-k="ha">Cropland ha</button></th><th class="b"><button data-k="people">Residents</button></th></tr></thead><tbody></tbody></table></div><p class="note">{{ c.areas.note }}</p></div>
+    <div>{{ p.sec(c.areas.govs, c.areas.govs_sub) }}{{ p.govs(n, c.labels, 50) }}<div style="height:12px"></div>{{ p.sec(c.areas.farm, c.areas.farm_sub) }}{{ p.farmland(n, c.farmland, 48) }}</div>
+  </div></section>
+
+  <div class="refs"><h2>{{ c.refs.title }}</h2>
+    <details><summary>{{ c.reports.table }}</summary><p class="note">{{ c.reports.table_sub }}</p><table class="t q"><thead><tr>{% for x in c.reports.head %}<th>{{ x }}</th>{% endfor %}</tr></thead><tbody>{% set ns = namespace(last="") %}{% for topic, fig, who, where, when, key in c.source_rows %}<tr><td{% if not topic %} class="again"{% endif %}>{{ topic or ns.last }}</td>{% if topic %}{% set ns.last = topic %}{% endif %}<td>{{ fig }}</td><td>{% call src(key) %}{{ who }}{% endcall %}</td><td>{{ where }}</td><td>{{ when }}</td></tr>{% endfor %}</tbody></table></details>
+    <details><summary>{{ c.reports.cause }}</summary><p class="note">{{ c.reports.cause_sub }}</p><div class="cause">{% for who, what, key in c.causes %}<p><b>{% call src(key) %}{{ who }}{% endcall %}</b>{{ what }}</p>{% endfor %}</div></details>
+    <details><summary>{{ c.refs.satellites }}</summary><p class="note">{{ c.map.chart_sub }}</p><div class="small">{{ chart }}</div></details>
+    <details><summary>{{ c.refs.methods }}</summary><div class="m">{% for a, b, links in c.methods.rows %}<b>{{ a }}</b><span>{{ b }}{% if links %}<span class="links">{% for t, u in links %}<a href="{{ u }}" target="_blank" rel="noopener noreferrer">{{ t }}</a>{% endfor %}</span>{% endif %}</span>{% endfor %}</div></details>
+  </div>
+  {{ p.foot(c) }}
+</div></div>
+<script>
+const D = {{ data | tojson }};
+const SEQ = D.dates.map(d => d.id);
+const S = {product: SEQ[0], gov: "total", sort: "people", desc: true, code: null, zoom: 0};
+const $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
+const nf = (v, d = 0) => v.toLocaleString("en-US", {minimumFractionDigits: d, maximumFractionDigits: d});
+const rd = s => v => nf(Math.floor(v / s + .5) * s), one = rd(1), hu = rd(100), th = rd(1000);
+const span = (p, f) => f(p[0]) === f(p[1]) ? f(p[1]) : f(p[0]) + "–" + f(p[1]);
+const small = (p, f, lim) => p[1] < lim ? "under " + nf(lim) : p[0] < lim ? "up to " + f(p[1]) : span(p, f);
+const GOV = {total: "Both governorates", raqqa: "Raqqa", dez: "Deir ez-Zor"};
+const A = Object.fromEntries(D.areas.map(a => [a.code, a]));
+const F = {km2: p => small(p, one, 1), ha: p => small(p, rd(10), 10), people: p => small(p, v => v < 100 ? rd(10)(v) : hu(v), 50)};
+const date = () => D.dates.find(d => d.id === S.product), svg = $("#map0 svg.map"), VB = D.zooms.map(z => z.box);
+
+function figures() {
+  const d = date(), g = S.gov, km = d[g];
+  const f = [[(km < 1 ? "under 1" : one(km)) + " km²", "flooded, " + d.label], [(d.ha[g] < 50 ? "under 50" : hu(d.ha[g])) + " ha", "cropland under water, " + d.label],
+    [span(D.range[g].people, th), "residents on flooded land (estimate)"], ...D.reported[g]];
+  $("#kf").innerHTML = f.map(([v, l]) => `<div><b>${v}</b><span>${l.replace("–", "\u2060–\u2060")}</span></div>`).join("");
+}
+function bars() {
+  const top = Math.max(...D.dates.map(d => d.total));
+  $("#dbars").innerHTML = D.dates.map(d => `<button data-product="${d.id}" aria-pressed="${d.id === S.product}"><span>${d.label}</span><span class="t">${["dez", "raqqa"].filter(b => S.gov === "total" || S.gov === b).map(b => `<i class="${b}" style="width:${d[b] / top * 100}%"></i>`).join("")}</span><span class="v">${d[S.gov] < 1 ? "under 1" : one(d[S.gov])}</span></button>`).join("");
+}
+function info() {
+  const a = A[S.code];
+  $("#info0").innerHTML = a ? `<b>${a.name}</b> sub-district, ${GOV[a.gov]}<table><tr><td>Land flooded at any time</td><td><b>${F.km2(a.km2)} km²</b></td></tr><tr><td>Cropland under water</td><td><b>${F.ha(a.ha)} ha</b></td></tr><tr><td>Residents on it (estimate)</td><td><b>${F.people(a.people)}</b></td></tr></table>` : "Point at or select a sub-district on the map to see its figures.";
+  $$("[data-code]").forEach(e => e.classList.toggle("on", e.dataset.code === S.code));
+}
+function table() {
+  const k = S.sort, rows = D.areas.filter(a => S.gov === "total" || a.gov === S.gov).sort((a, b) => (k === "name" ? a.name.localeCompare(b.name) : a[k][1] - b[k][1]) * (S.desc ? -1 : 1));
+  $("#tab tbody").innerHTML = rows.map(a => `<tr data-code="${a.code}"><td><i class="${a.gov}"></i>${a.name}</td><td>${F.km2(a.km2)}</td><td>${F.ha(a.ha)}</td><td>${F.people(a.people)}</td></tr>`).join("");
+  $$("#tab th").forEach(t => t.setAttribute("aria-sort", $("button", t).dataset.k === k ? (S.desc ? "descending" : "ascending") : "none"));
+}
+function showDate(id) {
+  S.product = id;
+  $$(".layer").forEach(g => g.classList.toggle("on", g.dataset.product === id));
+  $$("button[data-product]").forEach(b => b.setAttribute("aria-pressed", b.dataset.product === id));
+  figures();
+}
+// zoom: the map is one drawing; a preset changes the part of it that is shown
+let box = [...VB[0]], raf;
+function frame(b) {
+  box = b; const z = b[2] / VB[0][2];
+  svg.setAttribute("viewBox", b.map(v => v.toFixed(2)).join(" ")); svg.style.setProperty("--z", z);
+  const mpp = D.m_per_unit * b[2] / Math.max(svg.clientWidth, 1), km = [1, 2, 5, 10, 20, 50].filter(k => k * 1000 / mpp <= 110).at(-1) || 1;
+  $("#sb i").style.width = km * 1000 / mpp + "px"; $("#sb span").textContent = km + " km";
+}
+function zoom(i) {
+  S.zoom = i; cancelAnimationFrame(raf);
+  $$("#zoom button").forEach((b, k) => b.setAttribute("aria-pressed", k === i)); svg.classList.toggle("zoomed", i > 0);
+  const a = box, b = VB[i], t0 = performance.now(), ms = matchMedia("(prefers-reduced-motion: reduce)").matches || document.hidden ? 0 : 600;
+  const step = t => { const u = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1, e = u * u * (3 - 2 * u); frame(a.map((v, k) => v + (b[k] - v) * e)); if (u < 1) raf = requestAnimationFrame(step); };
+  ms ? raf = requestAnimationFrame(step) : step(t0);
+}
+// autoplay: runs from the start, stops when the reader picks a date, waits while the map is out of view
+let timer;
+const next = () => showDate(SEQ[(SEQ.indexOf(S.product) + 1) % SEQ.length]);
+function wait() { timer = setTimeout(() => { if (!$("#s0").hidden && !document.hidden) next(); wait(); }, S.product === SEQ.at(-1) ? 3200 : 1800); }
+function play(on) {
+  clearTimeout(timer);
+  $("#play").classList.toggle("on", on); $("#play span").textContent = on ? "Pause" : "Play";
+  $("#kf").setAttribute("aria-live", on ? "off" : "polite");
+  if (on) wait();
+}
+function draw() {
+  $$("#gov button").forEach(b => b.setAttribute("aria-pressed", b.dataset.gov === S.gov));
+  $("#app").classList.toggle("off-dez", S.gov === "raqqa"); $("#app").classList.toggle("off-raqqa", S.gov === "dez");
+  bars(); showDate(S.product); table(); info();
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"), g = e.target.closest("[data-code]");
+  if (b?.dataset.product) { play(false); showDate(b.dataset.product); return; }
+  if (b?.dataset.zoom) { zoom(+b.dataset.zoom); return; }
+  if (b?.id === "play") { const on = !b.classList.contains("on"); if (on) next(); play(on); return; }
+  if (b?.dataset.gov) S.gov = b.dataset.gov;
+  else if (b?.dataset.k) { S.desc = S.sort === b.dataset.k ? !S.desc : b.dataset.k !== "name"; S.sort = b.dataset.k; }
+  else if (b?.getAttribute("role") === "tab") { $$(".tabs button").forEach(t => t.setAttribute("aria-selected", t === b)); $$("section").forEach(s => s.hidden = s.id !== b.getAttribute("aria-controls")); frame(box); return; }
+  else if (g) S.code = g.dataset.code;
+  else return;
+  draw();
+});
+document.addEventListener("pointerover", e => { const g = e.target.closest("[data-code]"); if (g && g.dataset.code !== S.code) { S.code = g.dataset.code; info(); } });
+addEventListener("resize", () => frame(box));
+draw(); frame(box);
+play(!matchMedia("(prefers-reduced-motion: reduce)").matches);
+</script></body></html>

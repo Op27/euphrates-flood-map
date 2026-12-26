@@ -1,0 +1,52 @@
+sensor,look,dates,threshold,area,flooded_km2,cropland_ha,built_up_ha,cloud_or_shadow_km2
+optical,0513,13 May,mid,total,0.0,0.0,0.0,0.28
+optical,0513,13 May,mid,raqqa,0.0,0.0,0.0,0.28
+optical,0513,13 May,mid,dez,0.0,0.0,0.0,0.28
+optical,0523,23 May,mid,total,0.57,13.4,0.3,0.08
+optical,0523,23 May,mid,raqqa,0.32,7.8,0.2,0.08
+optical,0523,23 May,mid,dez,0.25,5.6,0.1,0.08
+optical,0530,30–31 May,mid,total,87.59,2898.9,82.2,0.82
+optical,0530,30–31 May,mid,raqqa,27.97,764.8,20.1,0.82
+optical,0530,30–31 May,mid,dez,59.62,2134.1,62.0,0.82
+optical,0602,2 June,mid,total,68.61,2422.7,45.7,90.92
+optical,0602,2 June,mid,raqqa,18.95,523.0,11.0,90.92
+optical,0602,2 June,mid,dez,49.66,1899.8,34.8,90.92
+optical,0607,5–7 June,mid,total,42.03,1344.2,21.4,1.74
+optical,0607,5–7 June,mid,raqqa,17.26,479.2,12.2,1.74
+optical,0607,5–7 June,mid,dez,24.77,865.0,9.2,1.74
+optical,0612,12 June,mid,total,7.93,265.8,2.7,0.5
+optical,0612,12 June,mid,raqqa,0.83,20.3,0.7,0.5
+optical,0612,12 June,mid,dez,7.09,245.5,2.0,0.5
+optical,0530,30–31 May,low,total,77.06,2482.9,70.1,0.82
+optical,0530,30–31 May,low,raqqa,24.48,686.4,14.5,0.82
+optical,0530,30–31 May,low,dez,52.58,1796.4,55.6,0.82
+optical,0530,30–31 May,high,total,96.78,3224.1,99.0,0.82
+optical,0530,30–31 May,high,raqqa,31.13,833.6,25.9,0.82
+optical,0530,30–31 May,high,dez,65.64,2390.4,73.1,0.82
+radar,0515,13–15 May,,total,1.05,42.5,0.1,
+radar,0515,13–15 May,,raqqa,0.6,25.1,0.0,
+radar,0515,13–15 May,,dez,0.45,17.4,0.1,
+radar,0521,19–21 May,,total,0.9,41.3,0.1,
+radar,0521,19–21 May,,raqqa,0.47,22.3,0.0,
+radar,0521,19–21 May,,dez,0.44,19.0,0.1,
+radar,0527,25–27 May,,total,14.6,575.0,3.7,
+radar,0527,25–27 May,,raqqa,7.95,290.9,2.9,
+radar,0527,25–27 May,,dez,6.64,284.1,0.8,
+radar,0602,31 May–2 June,,total,60.57,3074.7,42.2,
+radar,0602,31 May–2 June,,raqqa,14.2,509.0,7.6,
+radar,0602,31 May–2 June,,dez,46.37,2565.7,34.6,
+radar,0608,6–8 June,,total,27.35,1212.4,15.2,
+radar,0608,6–8 June,,raqqa,7.6,286.9,2.4,
+radar,0608,6–8 June,,dez,19.75,925.5,12.7,
+radar,0615,12–15 June,,total,1.08,52.4,0.3,
+radar,0615,12–15 June,,raqqa,0.4,16.9,0.2,
+radar,0615,12–15 June,,dez,0.68,35.5,0.1,
+radar,0620,19–20 June,,total,2.11,125.1,0.2,
+radar,0620,19–20 June,,raqqa,0.83,46.4,0.0,
+radar,0620,19–20 June,,dez,1.28,78.7,0.2,
+optical,any,any date,mid,total,96.07,3353.5,85.7,0.0
+optical,any,any date,mid,raqqa,28.37,769.9,21.5,0.0
+optical,any,any date,mid,dez,67.7,2583.6,64.2,0.0
+radar,any,any date,,total,62.9,3193.5,43.2,
+radar,any,any date,,raqqa,15.38,568.0,8.0,
+radar,any,any date,,dez,47.52,2625.4,35.2,

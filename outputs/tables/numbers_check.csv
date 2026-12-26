@@ -1,0 +1,67 @@
+figure,our_value,source_value,source_url,match,note
+"River and flood water in Deir ez-Zor, 13 May, km²",55.7,60.87 km2,https://global-flood.emergency.copernicus.eu/news/247-flooding-along-the-euphrates-river-in-syria-may-2026,approx,"-8% against WFP (Sentinel-2, 2026-05-13). WFP's method and area have not been seen; ours counts open water within 3 km of the river only"
+"River and flood water in Deir ez-Zor, 30–31 May, km²",135.7,188.7 km2,https://global-flood.emergency.copernicus.eu/news/247-flooding-along-the-euphrates-river-in-syria-may-2026,no,"-28% against WFP (Sentinel-2, 2026-05-30). WFP's method and area have not been seen; ours counts open water within 3 km of the river only"
+"Growth of the water surface in Deir ez-Zor, 13 May to 30–31 May, times",2.4,3.1,https://global-flood.emergency.copernicus.eu/news/247-flooding-along-the-euphrates-river-in-syria-may-2026,no,136 / 56 km² against WFP's 188.7 / 60.87 km²; the gap at the peak is not explained
+"Residents within 5 km of the river, Deir ez-Zor, % (estimate)",92.4-92.4,,,n/a,three Kontur releases; that strip is 10% of the governorate's land. Below the Euphrates (Tabqa) Dam only
+"Residents within 5 km of the river, Raqqa, % (estimate)",57.4-60.5,,,n/a,three Kontur releases; that strip is 7.3% of the governorate's land. Below the Euphrates (Tabqa) Dam only
+"Flooded land, 13 May (optical), km²",0.0,,,n/a,our measurement; usual water removed
+"Flooded land, 23 May (optical), km²",0.57,,,n/a,our measurement; usual water removed
+"Flooded land, 30–31 May (optical), km²",87.59,,,n/a,our measurement; usual water removed
+"Flooded land, 2 June (optical), km²",68.61,,,n/a,our measurement; usual water removed
+"Flooded land, 5–7 June (optical), km²",42.03,,,n/a,our measurement; usual water removed
+"Flooded land, 12 June (optical), km²",7.93,,,n/a,our measurement; usual water removed
+"Flooded land, 13–15 May (radar), km²",1.05,,,n/a,our measurement; usual water removed
+"Flooded land, 19–21 May (radar), km²",0.9,,,n/a,our measurement; usual water removed
+"Flooded land, 25–27 May (radar), km²",14.6,,,n/a,our measurement; usual water removed
+"Flooded land, 31 May–2 June (radar), km²",60.57,,,n/a,our measurement; usual water removed
+"Flooded land, 6–8 June (radar), km²",27.35,,,n/a,our measurement; usual water removed
+"Flooded land, 12–15 June (radar), km²",1.08,,,n/a,our measurement; usual water removed
+"Flooded land, 19–20 June (radar), km²",2.11,,,n/a,our measurement; usual water removed
+"Land flooded on at least one date, both governorates, km²",62.9-96.07,,,n/a,radar to optical; shown as 63–96
+"Land flooded on at least one date, Deir ez-Zor, km²",47.52-67.7,,,n/a,radar to optical; shown as 48–68
+"Land flooded on at least one date, Raqqa, km²",15.38-28.37,,,n/a,radar to optical; shown as 15–28
+"Share of the flooded land in Deir ez-Zor, %",70–76,,,n/a,lower and higher of the two satellites; shown as 'about three quarters'
+"Peak with a stricter or looser water threshold, km²",77-97,,,n/a,MNDWI above 0.1 or above -0.1 instead of 0
+"Cropland under water, both governorates, ha",3194-3354,more than 500 ha,https://sana.sy/en/syria/2322315/,no,local officials via SANA: farmland affected; method not stated
+"Cropland under water, Deir ez-Zor, ha",2584-2625,approximately 1013 ha,https://global-flood.emergency.copernicus.eu/news/247-flooding-along-the-euphrates-river-in-syria-may-2026,no,initial assessment by the Ministry of Agriculture; method not stated
+"Cropland under water, Deir ez-Zor, ha",2584-2625,7210 ha,https://global-flood.emergency.copernicus.eu/news/247-flooding-along-the-euphrates-river-in-syria-may-2026,no,"satellite assessment; WFP's cropland map not seen. Our cropland is the 2021 WorldCover class only, and only a third to a half of our flooded land falls in it"
+"Cropland under water, Deir ez-Zor, ha",2584-2625,more than 17000 ha,https://arabstates.unfpa.org/sites/default/files/pub-pdf/2date26-date6/0adc28e4-6f94-4789-b07b-10f28064d1ba.pdf,no,"no method given; FEWS NET applies 'up to 17,000 ha' to both governorates"
+"Residents on flooded land, both governorates (estimate)",10405-15639,approximately 27084 people,https://arabstates.unfpa.org/sites/default/files/pub-pdf/2date26-date6/0adc28e4-6f94-4789-b07b-10f28064d1ba.pdf,no,"different concept: people affected includes those cut off, displaced or without water; ours is residents on land under open water. Shown separately, never merged"
+"Residents on flooded land, both governorates (estimate)",10405-15639,approximately 20000 people,https://go-api.ifrc.org/api/DownloadFile/95084/MDRSY019do,no,"different concept: people affected includes those cut off, displaced or without water; ours is residents on land under open water. Shown separately, never merged"
+"Residents on flooded land, Deir ez-Zor (estimate)",9634-13532,,,n/a,"shown as 10,000–14,000"
+"Residents on flooded land, Raqqa (estimate)",771-2401,,,n/a,"shown as 1,000–2,000"
+Sabka sub-district: flooded km² / cropland ha / residents,7.5-13.72 / 226-326 / 68-281,,,n/a,"radar and optical, three Kontur releases"
+Tabni sub-district: flooded km² / cropland ha / residents,8.4-13.74 / 384-524 / 324-817,,,n/a,"radar and optical, three Kontur releases"
+Kisreh sub-district: flooded km² / cropland ha / residents,5.66-9.1 / 260-326 / 319-643,,,n/a,"radar and optical, three Kontur releases"
+Khasham sub-district: flooded km² / cropland ha / residents,2.33-6.44 / 104-210 / 282-872,,,n/a,"radar and optical, three Kontur releases"
+Maadan sub-district: flooded km² / cropland ha / residents,3.18-5.94 / 139-196 / 99-299,,,n/a,"radar and optical, three Kontur releases"
+Raqqa sub-district: flooded km² / cropland ha / residents,2.75-5.46 / 109-170 / 477-1702,,,n/a,"radar and optical, three Kontur releases"
+Muhasan sub-district: flooded km² / cropland ha / residents,1.67-5.03 / 50-102 / 81-469,,,n/a,"radar and optical, three Kontur releases"
+Deir ez-Zor sub-district: flooded km² / cropland ha / residents,2-4.28 / 81-137 / 561-3045,,,n/a,"radar and optical, three Kontur releases"
+Hajin sub-district: flooded km² / cropland ha / residents,6.5-6.67 / 331-453 / 2121-2725,,,n/a,"radar and optical, three Kontur releases"
+Al Mayadin sub-district: flooded km² / cropland ha / residents,2.41-3.56 / 119-122 / 285-908,,,n/a,"radar and optical, three Kontur releases"
+Basira sub-district: flooded km² / cropland ha / residents,1.51-3.24 / 35-51 / 382-1038,,,n/a,"radar and optical, three Kontur releases"
+Ashara sub-district: flooded km² / cropland ha / residents,3.2-3.27 / 141-192 / 433-890,,,n/a,"radar and optical, three Kontur releases"
+Thiban sub-district: flooded km² / cropland ha / residents,3.06-3.48 / 185-189 / 1100-1520,,,n/a,"radar and optical, three Kontur releases"
+Karama sub-district: flooded km² / cropland ha / residents,1.37-2.32 / 59-71 / 32-76,,,n/a,"radar and optical, three Kontur releases"
+Jalaa sub-district: flooded km² / cropland ha / residents,2.42-2.75 / 124-138 / 386-824,,,n/a,"radar and optical, three Kontur releases"
+Abu Kamal sub-district: flooded km² / cropland ha / residents,3.61-3.99 / 162-255 / 404-1164,,,n/a,"radar and optical, three Kontur releases"
+Susat sub-district: flooded km² / cropland ha / residents,2.61-4.3 / 169-361 / 644-1582,,,n/a,"radar and optical, three Kontur releases"
+Mansura sub-district: flooded km² / cropland ha / residents,0.58-0.63 / 15-23 / 27-63,,,n/a,"radar and optical, three Kontur releases"
+Al-Thawrah (Tabqa) sub-district: flooded km² / cropland ha / residents,0-0.3 / 0-3 / 0-153,,,n/a,"radar and optical, three Kontur releases"
+"people displaced, Raqqa and Deir ez-Zor, 2026-05-31 (OCHA)",,9625 people,https://arabstates.unfpa.org/sites/default/files/pub-pdf/2date26-date6/0adc28e4-6f94-4789-b07b-10f28064d1ba.pdf,n/a,part of the people affected
+"people displaced, Raqqa, 2026-05-31 (OCHA)",,estimated 6000 people,https://arabstates.unfpa.org/sites/default/files/pub-pdf/2date26-date6/0adc28e4-6f94-4789-b07b-10f28064d1ba.pdf,n/a,"at least 1,000 households"
+"people displaced, Deir ez-Zor, 2026-05-31 (OCHA)",,over 3600 people,https://arabstates.unfpa.org/sites/default/files/pub-pdf/2date26-date6/0adc28e4-6f94-4789-b07b-10f28064d1ba.pdf,n/a,"among at least 3,000 affected households (18,000 people)"
+"people displaced, Deir ez-Zor, 2026-06-09 (official reports)",,approximately 8280 people,https://go-api.ifrc.org/api/DownloadFile/95084/MDRSY019do,n/a,"at least 1,626 families; does not agree with the OCHA split"
+"deaths reported, Syria (operation area), 2026-06-09 (IFRC)",,5 people,https://go-api.ifrc.org/api/DownloadFile/95084/MDRSY019do,n/a,includes three children who drowned in Deir ez-Zor; one child missing
+"deaths reported, Syria, 2026-08-05 (tagesschau (ARD), cited by the article)",,at least 5 people,https://www.sciepublish.com/article/pii/1153,n/a,four children and one adult
+"deaths reported, Raqqa and Deir ez-Zor, 2026-06-10 (Copernicus EMS)",,0 people,https://global-flood.emergency.copernicus.eu/news/247-flooding-along-the-euphrates-river-in-syria-may-2026,n/a,'No fatalities were reported in the available humanitarian assessments and official reports'
+"agricultural land damaged, Raqqa and Deir ez-Zor, 2026-06-22 (damage assessments, FEWS NET)",,up to 17000 ha,https://fews.net/middle-east-and-europe/syria/food-security-outlook/june-2026,n/a,
+"water stations non-functional, Deir ez-Zor, 2026-05-31 (OCHA)",,over 60 stations,https://arabstates.unfpa.org/sites/default/files/pub-pdf/2date26-date6/0adc28e4-6f94-4789-b07b-10f28064d1ba.pdf,n/a,
+"water stations out of service, Deir ez-Zor, Raqqa, rural Aleppo (Jarablus), 2026-06-09 (SARC / IFRC)",,74 stations,https://go-api.ifrc.org/api/DownloadFile/95084/MDRSY019do,n/a,another section of the same document: around 50 rural stations in Deir ez-Zor out of service or at risk
+"water treatment plants affected, Syria (flood area), 2026-06-05 (DG ECHO)",,76 plants,https://global-flood.emergency.copernicus.eu/news/247-flooding-along-the-euphrates-river-in-syria-may-2026,n/a,
+"affected water stations back in service, Raqqa, 2026-06-30 (UNFPA)",,11 stations of 14,https://www.unfpa.org/sites/default/files/resource-pdf/UNFPA%20Syria%20Situation%20Report%20(May-June%202026).pdf,n/a,
+"releases at the Euphrates (Tabqa) Dam, Euphrates Dam, 2026-05-26 (SANA)",,about 1800 m3/s,https://www.pbs.org/newshour/world/authorities-urge-euphrates-riverbank-residents-in-syria-to-move-inland-as-waters-rise,n/a,"official statement, no independent gauge"
+"releases at the Euphrates (Tabqa) Dam, Euphrates Dam, 2026-05-30 (Syrian Ministry of Energy)",,about 1400 m3/s,https://www.arabnews.pk/node/2645483,n/a,after one spillway gate began closing
+"releases at the Euphrates (Tabqa) Dam, Euphrates Dam, 2026-06-09 (Syrian Ministry of Energy)",,about 700 m3/s,https://sana.sy/en/syria/2322315/,n/a,last spillway gate closed; all flow through the turbines
+"rise in river level, Raqqa and Deir ez-Zor, 2026-05-31 (OCHA)",,over 4 m,https://arabstates.unfpa.org/sites/default/files/pub-pdf/2date26-date6/0adc28e4-6f94-4789-b07b-10f28064d1ba.pdf,n/a,after the fourth spillway gate at Tabqa Dam was opened

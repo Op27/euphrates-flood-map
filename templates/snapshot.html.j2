@@ -1,0 +1,33 @@
+{% import "parts.html.j2" as p with context %}
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>{{ c.country }} {{ c.title }}</title><style>
+{{ css("tokens.css") }}
+@page { size: 420mm 297mm; margin: 0; }
+:root { --u: 11.2pt; --pad: 10mm; }
+.page { width: 420mm; height: 297mm; overflow: hidden; display: flex; flex-direction: column; }
+.body { flex: 1; min-height: 0; padding: 4.5mm 10mm 5mm; display: flex; flex-direction: column; justify-content: space-between; gap: 3mm; }
+.top { display: grid; grid-template-columns: 92mm 1fr; gap: 6mm; align-items: center; }
+.top .kf span { white-space: nowrap; }
+.lead { line-height: 1.32; font-size: calc(var(--u) * 1.04); }
+.main { display: grid; grid-template-columns: 244mm 1fr; gap: 8mm; }
+.side { --u: 12pt; display: flex; flex-direction: column; justify-content: space-between; }
+.closeup { width: 118mm; }
+.strip { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3.5mm; }
+.strip h3 { font-size: calc(var(--u) * 1); display: flex; justify-content: space-between; margin-bottom: 1mm; }
+.strip h3 span { color: var(--ink-2); font-weight: 400; }
+</style></head><body><div class="page">
+{{ p.band(c.country, c.title, c.meta) }}
+<div class="body">
+  <div class="top"><p class="lead">{{ c.lead }}</p>{{ p.keyfigures(c.key_figures) }}</div>
+  <div class="main">
+    <div>{{ p.sec(c.map_title, c.map_sub) }}<div class="mapbox">{{ m.draw(976, 588, unit=1.15, adm3=True, inset=True, boxes=[reach], furniture=True, scale_x=500) }}
+      <div class="closeup"><h4>{{ c.closeup }}</h4>{{ m.draw(472, 246, bbox=reach, towns=reach_towns, gov_labels=False, dam=False, km=10, unit=1.1) }}</div></div></div>
+    <div class="side">
+      <div>{{ p.sec(c.govs_title, c.govs_sub) }}{{ p.govs(n, c.labels, 46) }}<div style="margin-top:-1mm">{{ p.key() }}</div></div>
+      <div>{{ p.sec(c.farm_title, c.farm_sub) }}{{ p.farmland(n, c.farmland, 58) }}</div>
+    </div>
+  </div>
+  <div>{{ p.sec(c.strip_title, c.strip_sub) }}
+    <div class="strip">{% for d in n.raw.dates %}<div><h3>{{ d.label }}{% if d.sensor == "radar" %}*{% endif %} <span>{% if d.total < 1 %}under 1{% else %}{{ d.total|r0 }}{% endif %} km²</span></h3>{{ m.draw(300, 146, bbox=reach, product=d.id, towns=None, gov_labels=False, furniture=False, dam=False) }}</div>{% endfor %}</div>
+  </div>
+  <div><p class="foot" style="border:0;padding:0 0 1mm">{{ c.notes }}</p>{{ p.foot(c) }}</div>
+</div></div></body></html>

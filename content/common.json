@@ -1,0 +1,21 @@
+{
+  "author": "",
+  "link": "op27.github.io/euphrates-flood-map",
+  "created": "Created 25 December 2026.",
+  "sources": "Copernicus Sentinel-2 (optical) and Global Flood Monitoring, Sentinel-1 (radar); ESA WorldCover 2021 (cropland; CC BY 4.0); Kontur Population, 2022, 2023 and 2026 releases (CC BY); OCHA COD-AB (boundaries; CC BY-IGO); OCHA figures as quoted by UNFPA, June 2026.",
+  "notices": "Contains modified Copernicus Sentinel data 2026 and modified Copernicus Emergency Management Service information 2026.",
+  "disclaimer": "The boundaries and names shown do not imply official endorsement or acceptance.",
+  "independent": "Independent product based on open data; not a United Nations publication.",
+  "labels": {
+    "km2": "Flooded land",
+    "ha": "Cropland under water",
+    "people": "Residents on flooded land (estimate)"
+  },
+  "farmland": [
+    {"who": "Local officials (SANA)", "where": "both governorates, 9 June", "key": "farm_sana", "text": "over {{ n.q.farm_sana }} ha"},
+    {"who": "Ministry of Agriculture", "where": "Deir ez-Zor, May", "key": "farm_moa", "text": "~{{ n.q.farm_moa }} ha"},
+    {"who": "This analysis", "where": "both governorates, 25 May–15 June", "key": "ours", "text": "{{ n.ha_total }} ha"},
+    {"who": "WFP (satellite)", "where": "Deir ez-Zor, 30 May", "key": "farm_wfp", "text": "{{ n.q.farm_wfp }} ha"},
+    {"who": "OCHA", "where": "Deir ez-Zor, 31 May", "key": "farm_ocha", "text": "over {{ n.q.farm_ocha }} ha"}
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "country": "SYRIA",
+  "title": "Euphrates River flood",
+  "meta": ["Situation snapshot", "Raqqa and Deir ez-Zor, May–June 2026"],
+  "lead": "The Euphrates rose by more than {{ n.q.rise_unfpa }} m in late May 2026 (OCHA) and flooded land in Raqqa and Deir ez-Zor. It came during the wheat harvest (FEWS NET). By 12 June most of the water had gone.",
+  "key_figures": [
+    {"value": "{{ n.km2_total }} km²", "label": "land flooded (two satellites)"},
+    {"value": "{{ n.ha_total }} ha", "label": "cropland under water"},
+    {"value": "{{ n.people_total }}", "label": "residents on flooded land (estimate)"},
+    {"value": "~{{ n.affected_ocha }}", "label": "people affected (OCHA, 31 May)"},
+    {"value": "~{{ n.km2_0612 }} km²", "label": "still flooded, 12 June"}
+  ],
+  "map_title": "About three quarters of the flooded land was in Deir ez-Zor",
+  "map_sub": "Land flooded on at least one date, 30 May–12 June 2026 (Sentinel-2)",
+  "closeup": "Close-up: Sabka to Tabni",
+  "govs_title": "Deir ez-Zor: more flooded land, cropland and residents",
+  "govs_sub": "Low to high: radar and optical satellites, three population releases",
+  "farm_title": "Published farmland figures range from {{ n.farm_low }} to {{ n.farm_high }} ha",
+  "farm_sub": "Sources differ in area, date and definition",
+  "strip_title": "The flood peaked at the end of May and had almost gone two weeks later",
+  "strip_sub": "Flooded land by satellite image date, both governorates. Maps show Sabka to Tabni",
+  "notes": "Flooded land is open water outside the river's usual channel, within 3 km of the river. Water under crops, trees or buildings is not seen, so areas are minimums. Residents are modelled, not counted. * 25–27 May is radar, which detects less water than optical images; no radar pass on 28–30 May. 2 June: cloud over part of the river."
+}

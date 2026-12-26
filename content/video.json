@@ -1,0 +1,30 @@
+{
+  "country": "SYRIA",
+  "title": "Euphrates River flood",
+  "meta": "May–June 2026",
+  "say": {"Deir ez-Zor": "dˌɛɹ ɛzzˈɔːɹ"},
+  "scenes": {
+    "cover": {"say": "The Euphrates flood in Syria was narrow. So why were about twenty-seven thousand people affected?",
+      "title": "Why did a narrow flood affect about {{ n.affected_ocha }} people?", "sub": "Euphrates River, Syria, May–June 2026", "src": "People affected: OCHA, 31 May 2026, quoted by UNFPA."},
+    "zoom": {"say": "Across the whole river, it looks like a thin line. Up close, it looks different.",
+      "title": "The flood followed the river", "sub": "Land flooded on 30–31 May 2026, seen by satellite", "src": "Sentinel-2."},
+    "dates": {"say": "Satellite images show the water rising in late May, peaking around the end of the month, and mostly gone by the twelfth of June.",
+      "sub": "Flooded land in Raqqa and Deir ez-Zor. The map shows the area around Tabni", "src": "* Radar (Sentinel-1), which detects less water than the optical images (Sentinel-2) of the other dates."},
+    "water": {"say": "At the peak, the water surface in Deir ez-Zor was about two point four times its size in mid-May.",
+      "title": "At the peak, the water surface in Deir ez-Zor was about {{ n.open_dez_times }} times its mid-May size", "sub": "River and flood water. Maps: part of the river near Tabni",
+      "before": "13 May", "after": "30–31 May", "ours": "This analysis", "wfp": "WFP", "src": "Whole governorate, Sentinel-2. WFP figures (13 and 30 May) quoted by Copernicus EMS; the gap at the peak is not explained."},
+    "near": {"say": "And this is where people live. More than nine in ten residents of Deir ez-Zor are within five kilometres of the river.",
+      "title": "More than 9 in 10 residents of Deir ez-Zor live within 5 km of the river", "sub": "Each dot is a 400 m cell with residents (modelled)", "in": "Within 5 km", "out": "Farther away",
+      "people": "Residents within 5 km", "land": "Land within 5 km", "src": "Estimate from Kontur Population, OCHA COD-AB and ESA WorldCover."},
+    "impact": {"say": "The UN humanitarian office reported more than nine thousand six hundred people displaced, and over sixty water stations out of service in Deir ez-Zor.",
+      "title": "Homes, water supply and farmland were affected",
+      "rows": [
+        {"value": "{{ n.q.displaced_ocha }}", "label": "people displaced in Raqqa and Deir ez-Zor", "src": "OCHA, 31 May"},
+        {"value": "Over {{ n.q.water_ocha }}", "label": "water stations out of service in Deir ez-Zor", "src": "OCHA, 31 May"},
+        {"value": "{{ n.ha_total }} ha", "label": "cropland under open water", "src": "This analysis. Published figures: {{ n.farm_low }} to {{ n.farm_high }} ha"}
+      ], "src": "OCHA figures quoted by UNFPA, June 2026."},
+    "end": {"say": "A small area on the map does not mean a small impact. Which figure would you show first?",
+      "title": "Which figure would you show first?", "sub": "Interactive dashboard: dates, places, farmland and residents",
+      "src": "Independent product based on open data; not a United Nations publication. Contains modified Copernicus Sentinel data 2026 and Copernicus Emergency Management Service information 2026. Narration: computer-generated voice (Kokoro)."}
+  }
+}

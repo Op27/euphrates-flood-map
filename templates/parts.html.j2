@@ -1,0 +1,43 @@
+{# Shared building blocks. Import with: {% import "parts.html.j2" as p with context %} #}
+
+{% macro band(country, title, meta) %}
+<header class="band"><h1><span class="country">{{ country }}</span> {{ title }}</h1><div class="meta">{% for m in meta %}{{ m }}{% if not loop.last %}<br>{% endif %}{% endfor %}</div></header>
+{% endmacro %}
+
+{% macro sec(title, sub="") %}
+<div class="sec"><h2>{{ title }}</h2>{% if sub %}<p>{{ sub }}</p>{% endif %}</div>
+{% endmacro %}
+
+{% macro keyfigures(items) %}
+<div class="kf">{% for f in items %}<div><b>{{ f.value }}</b><span>{{ f.label }}</span></div>{% endfor %}</div>
+{% endmacro %}
+
+{% macro key() %}
+<div class="key"><span><i class="raqqa"></i>Flooded, Raqqa</span><span><i class="dez"></i>Flooded, Deir ez-Zor</span><span><i class="water"></i>Usual water</span></div>
+{% endmacro %}
+
+{# one bar; low..high drawn as solid + tint when a range is given; width = share of `top` that maps to `span` % #}
+{% macro bar(cls, low, high, top, text, span=62) %}
+<div class="row {{ cls }}"><div class="bar" style="width:{{ '%.1f'|format(high / top * span) }}%"><i class="solid" style="width:{{ '%.1f'|format(low / high * 100 if high else 0) }}%"></i><i class="more" style="flex:1"></i></div><span class="val">{{ text }}</span></div>
+{% endmacro %}
+
+{# the two governorates compared: flooded land, cropland, residents #}
+{% macro govs(n, labels, span=62) %}
+{% set g = n.raw.range %}
+{% for what, unit, rows in [("km2", " km²", ["km2_dez", "km2_raqqa"]), ("ha", " ha", ["ha_dez", "ha_raqqa"]), ("people", "", ["people_dez", "people_raqqa"])] %}
+<div class="metric"><h3>{{ labels[what] }}</h3><div class="bars">
+<span class="lab">Deir ez-Zor</span>{{ bar("dez", g.dez[what][0], g.dez[what][1], g.dez[what][1], n[rows[0]] ~ unit, span) }}
+<span class="lab">Raqqa</span>{{ bar("raqqa", g.raqqa[what][0], g.raqqa[what][1], g.dez[what][1], n[rows[1]] ~ unit, span) }}
+</div></div>
+{% endfor %}
+{% endmacro %}
+
+{# farmland: published figures (grey) next to this analysis (blue) #}
+{% macro farmland(n, rows, span=52) %}
+{% set top = n.raw.quoted.farm_ocha.value %}
+<div class="bars farm">{% for x in rows %}{% set v = n.raw.range.total.ha if x.key == "ours" else [n.raw.quoted[x.key].value] * 2 %}<span class="lab"><b>{{ x.who }}</b><br>{{ x.where }}</span>{{ bar("dez" if x.key == "ours" else "quoted", v[0], v[1], top, x.text, span) }}{% endfor %}</div>
+{% endmacro %}
+
+{% macro foot(c) %}
+<footer class="foot"><b>Sources:</b> {{ c.sources }} {{ c.notices }} {{ c.disclaimer }} {{ c.independent }} {{ c.created }}{% if c.author %} {{ c.author }}.{% endif %}{% if c.link %} {{ c.link }}{% endif %}</footer>
+{% endmacro %}
