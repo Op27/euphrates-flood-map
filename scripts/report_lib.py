@@ -51,7 +51,7 @@ MAXIMUM = "s2_any"                        # flooded on at least one optical date
 TOWNS = {"Raqqa": (0, -9, "middle"), "Tabqa": (-4, 18, "middle"), "Deir ez-Zor": (-9, 6, "end"),
          "Al Mayadin": (-9, 6, "end"), "Abu Kamal": (-9, 6, "end")}
 MORE_TOWNS = {"Sabka": (0, 17, "middle"), "Maadan": (0, 17, "middle"), "Tabni": (-9, 6, "end"), "Hajin": (9, 2, "start"), "Ashara": (-9, 6, "end")}
-REACH_TOWNS = {"Sabka": (0, 17, "middle"), "Maadan": (0, 17, "middle"), "Tabni": (-9, 6, "end")}
+REACH_TOWNS = {"Sabka": (0, 17, "middle"), "Maadan": (0, 17, "middle"), "Tabni": (-9, 1, "end")}   # Tabni lies close to the lower edge of this map
 
 
 # ---------------------------------------------------------------- numbers
